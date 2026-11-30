@@ -53,6 +53,17 @@ require("neo-tree").setup({
 			end,
 		},
 		commands = {
+			-- h: close the folder / jump to parent; at the top level go above the root
+			close_or_up = function(state)
+				local node = state.tree:get_node()
+				if node.type == "directory" and node:is_expanded() and node:get_depth() > 1 then
+					require("neo-tree.sources.common.commands").close_node(state)
+				elseif node:get_depth() <= 2 then
+					require("neo-tree.sources.filesystem.commands").navigate_up(state)
+				else
+					require("neo-tree.sources.common.commands").close_node(state)
+				end
+			end,
 			reset_root = function(state)
 				vim.cmd.cd(vim.fn.fnameescape(start_dir))
 				require("neo-tree.sources.filesystem").navigate(state, start_dir)
@@ -110,6 +121,9 @@ require("neo-tree").setup({
 			mappings = {
 				["O"] = "open_in_finder",
 				["g."] = "reset_root",
+				-- ranger-like: h closes the folder / goes to parent (above root at top level), l opens folder/file
+				["h"] = "close_or_up",
+				["l"] = "open",
 			},
 		},
 		use_libuv_file_watcher = true,
