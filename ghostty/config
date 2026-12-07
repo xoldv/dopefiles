@@ -12,7 +12,7 @@ keybind = super+digit_4=text:\x1b4
 
 background = #000000
 background-opacity = 0.9
-background-image = ~/.config/ghostty/wallhaven-4doyej.jpg
+# background-image = ~/.config/ghostty/wallhaven-4doyej.jpg
 background-image-fit = cover
 background-image-position = center
 background-image-opacity = 0.1
