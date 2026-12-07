@@ -45,6 +45,21 @@ oil.setup({
 				oil.open(start_dir)
 			end,
 		},
+		-- same as the global fzf maps, but scoped to the current oil directory
+		["<leader>ff"] = {
+			desc = "FZF Files (oil dir)",
+			mode = "n",
+			callback = function()
+				require("fzf-lua").files({ cwd = oil.get_current_dir() })
+			end,
+		},
+		["<leader>fw"] = {
+			desc = "FZF Live Grep (oil dir)",
+			mode = "n",
+			callback = function()
+				require("fzf-lua").live_grep({ cwd = oil.get_current_dir() })
+			end,
+		},
 		-- keep tmux-navigator / window movement
 		["<C-h>"] = false,
 		["<C-l>"] = false,
