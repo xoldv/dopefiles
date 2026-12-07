@@ -63,7 +63,6 @@ oil.setup({
 		-- keep tmux-navigator / window movement
 		["<C-h>"] = false,
 		["<C-l>"] = false,
-		["q"] = { "actions.close", mode = "n" },
 	},
 })
 
