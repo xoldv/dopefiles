@@ -201,7 +201,6 @@ vim.lsp.config("gopls", {
 				unusedparams = true,
 				unusedwrite = true,
 				nilness = true,
-				shadow = true,
 			},
 		},
 	},
